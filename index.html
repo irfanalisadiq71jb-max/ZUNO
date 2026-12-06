@@ -6,190 +6,219 @@
 <title>ZUNO - Connect with the World</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f4f8;color:#222}
-header{background:#242044;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:29px;font-weight:bold;color:#bba5ff}
-header span{font-size:14px}
-.container{max-width:950px;margin:25px auto;padding:12px}
-.card{background:white;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 3px 14px #0000000c}
-.welcome{text-align:center;padding:35px 15px}
-h1{color:#6941c6}
+body{margin:0;background:#f4f4f8;font-family:Arial,sans-serif;color:#222}
+header{background:#242044;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#ffb5ff}
+header span{font-size:13px}
+.container{max-width:650px;margin:auto;padding:14px}
+.card{background:white;border-radius:15px;padding:16px;margin-bottom:15px;box-shadow:0 2px 10px #00000012}
+h2{color:#6941c6}
 input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
-button{border:0;border-radius:10px;padding:12px 20px;background:#7045d5;color:white;font-weight:bold;cursor:pointer}
+button{border:0;border-radius:10px;padding:12px 18px;background:#7045d5;color:white;font-weight:bold;cursor:pointer}
 button:hover{opacity:.85}
 .secondary{background:#eee;color:#333}
-.stories{display:flex;gap:12px;overflow-x:auto}
-.story{min-width:75px;text-align:center;font-size:12px}
-.circle{width:58px;height:58px;border-radius:50%;background:#dfd3ff;border:3px solid #8658dc;margin:auto auto 6px;display:grid;place-items:center;font-size:24px}
-.post-head{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#e6dcff;display:grid;place-items:center;font-weight:bold}
-.post img{width:100%;max-height:430px;object-fit:contain;border-radius:12px;margin-top:12px}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{flex:1}
-small{color:#777}
-#feed{margin-top:15px}
-footer{text-align:center;padding:25px;color:#777}
-.hidden{display:none}
+nav{display:flex;justify-content:space-around;gap:5px;background:white;padding:12px;position:sticky;bottom:0;z-index:5}
+nav button{padding:10px 12px;font-size:13px}
+.hidden{display:none!important}
+.post img,.post video{width:100%;max-height:450px;object-fit:contain;border-radius:10px;background:#111}
+.post-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.post-head strong{color:#6941c6}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.story{display:inline-block;background:#eee;border-radius:50%;padding:14px;margin:5px;text-align:center}
+.welcome{text-align:center;padding:35px 15px}
+.welcome h1{font-size:34px;color:#6941c6}
+.small{font-size:12px;color:#777}
+#feed:empty:after{content:"No posts yet. Be the first to share!";display:block;text-align:center;padding:30px;color:#777}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ZUNO</div>
-<span>Connect with the World 🌍</span>
+<div class="logo">ZUNO ❤️</div>
+<span>Connect with the World</span>
 </header>
 
 <div class="container">
 
-<div class="card welcome" id="welcome">
+<section id="welcome" class="card welcome">
 <h1>Welcome to ZUNO!</h1>
 <p>Your world. Your people. Your moments.</p>
-<input id="username" placeholder="Enter your name">
-<button onclick="join()">Get Started</button>
-</div>
+<input id="name" placeholder="Enter your name">
+<button onclick="start()">Get Started</button>
+<p class="small">Join the ZUNO community</p>
+</section>
 
-<div id="app" class="hidden">
+<section id="home" class="hidden">
 
 <div class="card">
-<h3>🌟 Stories</h3>
-<div class="stories">
-<div class="story"><div class="circle">➕</div>Add Story</div>
-<div class="story"><div class="circle">😊</div>Friends</div>
-<div class="story"><div class="circle">❤️</div>Love</div>
-<div class="story"><div class="circle">🌍</div>World</div>
-<div class="story"><div class="circle">🎉</div>Fun</div>
-</div>
+<h3>🌍 Stories</h3>
+<div id="stories">✨ Share your moments with the world</div>
 </div>
 
 <div class="card">
 <h3>✍️ Create a Post</h3>
-<textarea id="postText" placeholder="What's on your mind?"></textarea>
-<input type="file" id="postImage" accept="image/*">
-<button onclick="createPost()">Share Post</button>
+<textarea id="caption" placeholder="What's on your mind?"></textarea>
+<input type="file" id="media" accept="image/*,video/*">
+<button onclick="publish()">Share Post</button>
 </div>
 
-<div class="card">
-<h3>🔎 Find Posts</h3>
-<input id="search" placeholder="Search posts..." oninput="showPosts()">
-</div>
-
-<h2>🏠 Your Feed</h2>
 <div id="feed"></div>
+</section>
 
+<section id="explore" class="hidden">
 <div class="card">
-<h3>👤 My Profile</h3>
-<p id="profileName"></p>
-<p>Welcome to your ZUNO community!</p>
-<button class="secondary" onclick="logout()">Log Out</button>
+<h2>🔍 Explore ZUNO</h2>
+<p>Discover posts from your community.</p>
+<input id="search" placeholder="Search posts or people..." oninput="explorePosts()">
 </div>
+<div id="exploreFeed"></div>
+</section>
+
+<section id="reels" class="hidden">
+<div class="card">
+<h2>🎬 ZUNO Reels</h2>
+<p>Watch short videos shared by the community.</p>
+</div>
+<div id="reelFeed"></div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="card" style="text-align:center">
+<div style="font-size:55px">👤</div>
+<h2 id="profileName"></h2>
+<p>Welcome to your ZUNO profile!</p>
+<p id="stats"></p>
+</div>
+<div id="myPosts"></div>
+</section>
 
 </div>
-</div>
 
-<footer>© 2026 ZUNO | Connect with the World ❤️</footer>
+<nav id="menu" class="hidden">
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('explore')">🔍 Explore</button>
+<button onclick="show('reels')">🎬 Reels</button>
+<button onclick="show('profile')">👤 Profile</button>
+</nav>
 
 <script>
-let user=localStorage.getItem("zunoUser");
+let user=localStorage.getItem("zunoUser")||"";
 let posts=JSON.parse(localStorage.getItem("zunoPosts")||"[]");
 
-function join(){
- let name=document.getElementById("username").value.trim();
- if(!name){alert("Please enter your name");return;}
- localStorage.setItem("zunoUser",name);
- user=name;
- start();
-}
 function start(){
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- document.getElementById("profileName").innerText="Name: "+user;
- showPosts();
+let n=document.getElementById("name").value.trim();
+if(!n){alert("Please enter your name");return}
+user=n;
+localStorage.setItem("zunoUser",user);
+openApp();
 }
+
+function openApp(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("menu").classList.remove("hidden");
+document.getElementById("profileName").textContent=user;
+render();
+}
+
+function show(page){
+["home","explore","reels","profile"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+render();
+}
+
 function save(){
- localStorage.setItem("zunoPosts",JSON.stringify(posts));
+localStorage.setItem("zunoPosts",JSON.stringify(posts));
 }
-function createPost(){
- let text=document.getElementById("postText").value.trim();
- let file=document.getElementById("postImage").files[0];
- if(!text&&!file){alert("Write something or choose a picture");return;}
- let post={name:user,text:text,image:"",likes:0,comments:[]};
- if(file){
- let reader=new FileReader();
- reader.onload=function(e){
- post.image=e.target.result;
- posts.unshift(post);
- save();showPosts();
- };
- reader.readAsDataURL(file);
- }else{
- posts.unshift(post);
- save();showPosts();
- }
- document.getElementById("postText").value="";
- document.getElementById("postImage").value="";
+
+function publish(){
+let caption=document.getElementById("caption").value.trim();
+let file=document.getElementById("media").files[0];
+if(!caption&&!file){alert("Write something or select a photo/video");return}
+if(file && file.size>8*1024*1024){
+alert("Please select a file smaller than 8 MB");return;
 }
-function like(i){
- posts[i].likes++;
- save();showPosts();
+let create=(media,type)=>{
+posts.unshift({
+id:Date.now(),
+user:user,
+caption:caption,
+media:media,
+type:type,
+likes:[],
+comments:[]
+});
+save();
+document.getElementById("caption").value="";
+document.getElementById("media").value="";
+render();
+alert("Your post has been shared!");
+};
+if(file){
+let reader=new FileReader();
+reader.onload=()=>create(reader.result,file.type.startsWith("video")?"video":"image");
+reader.readAsDataURL(file);
+}else create("","");
 }
-function comment(i){
- let c=prompt("Write your comment:");
- if(c&&c.trim()){
- posts[i].comments.push(c.trim());
- save();showPosts();
- }
+
+function postHTML(p){
+let media="";
+if(p.media){
+media=p.type==="video"
+?`<video src="${p.media}" controls playsinline></video>`
+:`<img src="${p.media}" alt="Post">`;
 }
-function showPosts(){
- let feed=document.getElementById("feed");
- let search=(document.getElementById("search")?.value||"").toLowerCase();
- feed.innerHTML="";
- posts.forEach((p,i)=>{
- if(!(p.text+" "+p.name).toLowerCase().includes(search))return;
- let div=document.createElement("div");
- div.className="card post";
- let head=document.createElement("div");
- head.className="post-head";
- let av=document.createElement("div");
- av.className="avatar";
- av.textContent=(p.name||"U").charAt(0).toUpperCase();
- let info=document.createElement("div");
- let name=document.createElement("b");
- name.textContent=p.name;
- let date=document.createElement("small");
- date.textContent=" · ZUNO member";
- info.append(name,document.createElement("br"),date);
- head.append(av,info);
- div.append(head);
- let para=document.createElement("p");
- para.textContent=p.text;
- div.append(para);
- if(p.image){
- let img=document.createElement("img");
- img.src=p.image;
- div.append(img);
- }
- let actions=document.createElement("div");
- actions.className="actions";
- let lb=document.createElement("button");
- lb.textContent="❤️ Like ("+p.likes+")";
- lb.onclick=()=>like(i);
- let cb=document.createElement("button");
- cb.className="secondary";
- cb.textContent="💬 Comment";
- cb.onclick=()=>comment(i);
- actions.append(lb,cb);
- div.append(actions);
- let comments=document.createElement("p");
- comments.textContent=p.comments.map(x=>"💬 "+x).join(" | ");
- div.append(comments);
- feed.append(div);
- });
+return `<div class="card post">
+<div class="post-head"><strong>👤 ${escapeHTML(p.user)}</strong><span class="small">ZUNO</span></div>
+${media}
+<p>${escapeHTML(p.caption||"")}</p>
+<div class="actions">
+<button onclick="like(${p.id})">❤️ ${p.likes.length} Likes</button>
+<button class="secondary" onclick="comment(${p.id})">💬 ${p.comments.length} Comments</button>
+</div>
+${p.comments.map(c=>`<p class="small">💬 <b>${escapeHTML(c.user)}:</b> ${escapeHTML(c.text)}</p>`).join("")}
+</div>`;
 }
-function logout(){
- localStorage.removeItem("zunoUser");
- location.reload();
+
+function render(){
+document.getElementById("feed").innerHTML=posts.map(postHTML).join("");
+document.getElementById("exploreFeed").innerHTML=posts.map(postHTML).join("");
+document.getElementById("reelFeed").innerHTML=posts.filter(p=>p.type==="video").map(postHTML).join("")||"<p>No videos yet. Share your first Reel!</p>";
+let mine=posts.filter(p=>p.user===user);
+document.getElementById("myPosts").innerHTML=mine.map(postHTML).join("");
+document.getElementById("stats").textContent=mine.length+" Posts";
 }
-if(user)start();
+
+function like(id){
+let p=posts.find(x=>x.id===id);
+if(!p)return;
+let i=p.likes.indexOf(user);
+if(i<0)p.likes.push(user);
+else p.likes.splice(i,1);
+save();render();
+}
+
+function comment(id){
+let text=prompt("Write your comment:");
+if(!text||!text.trim())return;
+let p=posts.find(x=>x.id===id);
+if(p){p.comments.push({user:user,text:text.trim()});save();render();}
+}
+
+function explorePosts(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("exploreFeed").innerHTML=
+posts.filter(p=>(p.user+" "+p.caption).toLowerCase().includes(q)).map(postHTML).join("");
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+if(user)openApp();
 </script>
 </body>
 </html>
